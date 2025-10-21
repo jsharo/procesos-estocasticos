@@ -4,9 +4,10 @@ export const routes: Routes = [
 
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
 
-  // rutas lazy-loaded (ajusta las rutas de los módulos según tu proyecto)
-  { path: 'inicio', loadChildren: () => import('./inicio/inicio').then(m => m.InicioModule) },
- 
+  // rutas para componentes standalone
+  { path: 'inicio', loadComponent: () => import('./inicio/inicio').then(m => m.Inicio) },
+  { path: 'combinacion', loadComponent: () => import('./combinacion/combinacion').then(m => m.Combinacion) },
+  { path: 'variacion', loadComponent: () => import('./variacion/variacion').then(m => m.Variacion) },
 
   
 ];
