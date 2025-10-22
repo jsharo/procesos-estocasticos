@@ -3,90 +3,42 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
-export interface CalculationRequest {
+// Interfaces para requests
+export interface PermutationRequest {
   n: number;
-  k: number;
-  type: 'variacion_con_repeticion' | 'combinacion' | 'permutacion';
 }
 
-export interface CalculationResponse {
-  result: number;
-  formula: string;
-  steps?: string[];
-  timestamp: Date;
+export interface VariationRequest {
+  n: number;
+  r: number;
+}
+
+// Interface para response del backend
+export interface CombinatoricsResponse {
+  result: number[][];
+  count: number;
+  operation: 'permutation' | 'variation_with_repetition';
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class CalculationService {
-  private readonly apiUrl = '/api/calculate';
+  private readonly apiUrl = 'http://localhost:3000'; // URL del backend NestJS
 
   constructor(private http: HttpClient) {}
 
-  /**
-   * Calcula variaciones con repetición
-   */
-  calculateVariationWithRepetition(n: number, k: number): Observable<CalculationResponse> {
-    const request: CalculationRequest = {
-      n,
-      k,
-      type: 'variacion_con_repeticion'
-    };
-
-    return this.http.post<CalculationResponse>(this.apiUrl, request)
-      .pipe(
-        catchError(this.handleError)
-      );
+  //Métodos que apuntan al Backend
+  generatePermutations(n: number): Observable<any> {
+    return this.http.post('http://localhost:3000/combinatorics/permutations', {
+      n: n
+    });
   }
 
-  /**
-   * Calcula combinaciones
-   */
-  calculateCombination(n: number, k: number): Observable<CalculationResponse> {
-    const request: CalculationRequest = {
-      n,
-      k,
-      type: 'combinacion'
-    };
-
-    return this.http.post<CalculationResponse>(this.apiUrl, request)
-      .pipe(
-        catchError(this.handleError)
-      );
-  }
-
-  /**
-   * Calcula permutaciones
-   */
-  calculatePermutation(n: number, k: number): Observable<CalculationResponse> {
-    const request: CalculationRequest = {
-      n,
-      k,
-      type: 'permutacion'
-    };
-
-    return this.http.post<CalculationResponse>(this.apiUrl, request)
-      .pipe(
-        catchError(this.handleError)
-      );
-  }
-
-  /**
-   * Manejo de errores
-   */
-  private handleError(error: any): Observable<never> {
-    let errorMessage = 'Error desconocido';
-    
-    if (error.error instanceof ErrorEvent) {
-      // Error del cliente
-      errorMessage = `Error: ${error.error.message}`;
-    } else {
-      // Error del servidor
-      errorMessage = `Error del servidor: ${error.status} - ${error.message}`;
-    }
-    
-    console.error('Error en CalculationService:', errorMessage);
-    return throwError(() => new Error(errorMessage));
+  generateVariationsWithRepetition(n: number, r: number): Observable<any> {
+    return this.http.post('http://localhost:3000/combinatorics/variations-with-repetition', {
+      n: n,
+      r: r
+    });
   }
 }

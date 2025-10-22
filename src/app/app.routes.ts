@@ -6,8 +6,6 @@ export const routes: Routes = [
 
   // rutas para componentes standalone
   { path: 'inicio', loadComponent: () => import('./inicio/inicio').then(m => m.Inicio) },
-  { path: 'combinacion', loadComponent: () => import('./combinacion/combinacion').then(m => m.Combinacion) },
+  { path: 'permutacion', loadComponent: () => import('./permutacion/permutacion').then(m => m.Permutacion) },
   { path: 'variacion', loadComponent: () => import('./variacion/variacion').then(m => m.Variacion) },
-
-  
 ];
