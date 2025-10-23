@@ -34,8 +34,8 @@ export class Variacion {
     }
 
     // Validación adicional para evitar cálculos muy grandes
-    if (this.nValue > 10 || this.kValue > 10) {
-      this.errorMessage = 'Los valores son demasiado grandes. Usa números menores a 10';
+    if (this.nValue > 8 || this.kValue > 6) {
+      this.errorMessage = 'Usa valores n menores a 10 y k menores a 6.';
       return;
     }
 
@@ -86,4 +86,8 @@ export class Variacion {
   hasResults(): boolean {
     return this.result !== null && this.result.length > 0;
   }
+
+  formatVariation(variation: number[]): string {
+  return '[' + variation.join(', ') + ']';
+}
 }

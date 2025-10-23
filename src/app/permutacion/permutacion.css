@@ -1,0 +1,217 @@
+.permutacion-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background-color: #8e00b5;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: white;
+  font-size: 16px;
+}
+
+.lineal-permutation-formula{
+  color: white;
+  background: #c800ff;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.input-section {
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #8e00b5;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid black;
+  border-radius: 4px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #8e00b5;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: #8e00b5;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #c800ff;
+}
+
+.btn-primary:disabled {
+  background-color: #ff0000;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #df0000;
+}
+
+.error-message {
+  background-color: #df0000;
+  color: white;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.results-section {
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.results-section h3 {
+  color: #00c13d;
+  margin-bottom: 15px;
+}
+
+.result-summary {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.result-summary p {
+  margin: 10px 0;
+  color: #2c502f;
+  font-size: 18px;
+}
+
+/* Contenedor principal de las permutaciones */
+.permutations-display {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.permutations-display h4 {
+  margin-bottom: 15px;
+  color: #495057;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+/* Lista de permutaciones */
+.permutations-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  background-color: white;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+/* Cada elemento de permutación */
+.permutation-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 5px;
+  background-color: #ffffff;
+  border: 1px solid #e3e6ea;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.permutation-item:hover {
+  background-color: #f1f3f4;
+}
+
+.permutation-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Número de la permutación */
+.permutation-number {
+  font-weight: 600;
+  color: #6c757d;
+  margin-right: 10px;
+  min-width: 30px;
+  font-size: 0.9em;
+}
+
+/* Valores de la permutación */
+.permutation-values {
+  font-family: 'Courier New', monospace;
+  color: #212529;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+}
+
+/* Scroll personalizado para la lista */
+.permutations-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.permutations-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.permutations-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.permutations-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

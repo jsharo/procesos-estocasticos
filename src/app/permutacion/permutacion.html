@@ -1,38 +1,75 @@
-<div class="calculation-container">
-  <h2>Permutaciones Lineales</h2>
-  
-  <!-- Input para n -->
-  <div class="input-group">
-    <label for="nValue">Número de elementos (n):</label>
-    <input 
-      type="number" 
-      id="nValue"
-      [(ngModel)]="nValue"
-      min="1"
-      placeholder="Ej: 3">
+<div class="permutacion-container">
+  <div class="header">
+    <h1>Calculadora de Permutaciones Lineales</h1>
+    <p class="description"><strong>Ejercicio:</strong> Una API requiere de 5 variables para devolver un resultado. Hay que asignarles un orden de entrada a la API sin repetir los datos.
+</p>
   </div>
 
-  <!-- Botones -->
-  <div class="button-group">
-    <button (click)="calculateResult()" [disabled]="isLoading">
-      {{ isLoading ? 'Calculando...' : 'Calcular Permutaciones' }}
-    </button>
-    <button (click)="clearCalculation()">Limpiar</button>
+  <div class="lineal-permutation-formula">
+    <h3>Fórmula General</h3>
+    <div class="formula-content">
+      <p><strong>P(n) = n!</strong></p>
+    </div>
+    <p class="formula-explanation">
+        <strong>n</strong> = número total de elementos.
+    </p>
   </div>
 
-  <!-- Resultados -->
-  <div *ngIf="result" class="results">
-    <h3>Resultado:</h3>
-    <p><strong>Total de permutaciones:</strong> {{ count }}</p>
-    <div class="permutations-grid">
-      <div *ngFor="let permutation of result" class="permutation-item">
-        [{{ permutation.join(', ') }}]
-      </div>
+  <div class="input-section">
+    <div class="input-group">
+      <label for="nValue">Número de elementos (n):</label>
+      <input 
+        type="number" 
+        id="nValue" 
+        [(ngModel)]="nValue" 
+        placeholder="Escribe el número de variables..."
+        min="1" 
+        max="10"
+      >
+    </div>
+
+    <div class="button-group">
+      <button 
+        class="btn btn-primary" 
+        (click)="calculateResult()" 
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Calculando...' : 'Calcular' }}
+      </button>
+      
+      <button 
+        class="btn btn-secondary" 
+        (click)="clearCalculation()"
+      >
+        Limpiar
+      </button>
     </div>
   </div>
 
-  <!-- Error -->
-  <div *ngIf="errorMessage" class="error">
+  <div *ngIf="errorMessage" class="error-message">
     {{ errorMessage }}
+  </div>
+
+  <div *ngIf="hasResults()" class="results-section">
+    <h3>Resultados</h3>
+    <div class="result-summary">
+      <p><strong>Total de permutaciones:</strong> {{ count }}</p>
+      <p><strong>Fórmula:</strong> n! = {{ nValue }}! = {{ count }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="hasResults()" class="permutations-display">
+    <h4>Permutaciones generadas:</h4>
+    
+    <!-- Lista de todas las permutaciones -->
+    <div class="permutations-list">
+      <div 
+        *ngFor="let permutation of result; let i = index" 
+        class="permutation-item"
+      >
+        <span class="permutation-number">{{ i + 1 }}.</span>
+        <span class="permutation-values">{{ formatPermutation(permutation) }}</span>
+      </div>
+    </div>
   </div>
 </div>

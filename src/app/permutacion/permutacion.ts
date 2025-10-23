@@ -32,8 +32,8 @@ export class Permutacion {
     }
     
     // Validación de rendimiento
-    if (this.nValue > 8) {
-      this.errorMessage = 'Por rendimiento, usa valores menores o iguales a 8';
+    if (this.nValue > 10) {
+      this.errorMessage = 'Usa valores menores o iguales a 10';
       this.result = null;
       this.count = null;
       return;
